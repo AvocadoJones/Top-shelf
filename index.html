@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Top Shelf Handyman | Tysons & Northern Virginia</title>
+  <meta name="description" content="Top Shelf Handyman provides reliable home repairs, installations, and maintenance in Tysons and Northern Virginia. Fast scheduling, clear pricing, quality work." />
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a30;
+      --card:#121f3a;
+      --text:#eaf0ff;
+      --muted:#b8c3e6;
+      --line:rgba(255,255,255,.12);
+      --accent:#66e3c4;
+      --accent2:#7aa7ff;
+      --warn:#ffd27a;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% -10%, rgba(122,167,255,.18), transparent 55%),
+        radial-gradient(700px 520px at 90% 0%, rgba(102,227,196,.16), transparent 55%),
+        radial-gradient(650px 520px at 70% 120%, rgba(255,210,122,.12), transparent 55%),
+        linear-gradient(180deg, #070b14 0%, var(--bg) 40%, #070b14 100%);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; gap:10px; align-items:center; text-decoration:none}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(102,227,196,.95), rgba(122,167,255,.95));
+      box-shadow: 0 10px 30px rgba(102,227,196,.18);
+      display:grid; place-items:center;
+      color:#041018;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    .brand b{font-size:1.05rem; letter-spacing:.2px}
+    .brand span{display:block; font-size:.82rem; color:var(--muted); margin-top:2px}
+    .links{display:flex; gap:18px; align-items:center}
+    .links a{
+      text-decoration:none; color:var(--muted);
+      font-weight:650; font-size:.95rem;
+      padding:8px 10px; border-radius:12px;
+    }
+    .links a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .btn{
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:750;
+      cursor:pointer;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{background: rgba(255,255,255,.10); border-color:rgba(255,255,255,.24)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(102,227,196,.95), rgba(122,167,255,.95));
+      color:#06111d;
+      border-color: transparent;
+      box-shadow: 0 16px 42px rgba(102,227,196,.15);
+    }
+    .btn.primary:hover{filter:brightness(1.04)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:.9rem; font-weight:700; color:var(--muted);
+      border:1px solid var(--line);
+      padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .dot{width:8px; height:8px; border-radius:50%; background:var(--accent)}
+    header.hero{padding:56px 0 28px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .hero h1{
+      margin:16px 0 10px;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      letter-spacing:-.02em;
+      line-height:1.08;
+    }
+    .hero p{margin:0 0 18px; color:var(--muted); font-size:1.05rem; max-width:58ch}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:18px}
+    .hero-card{
+      background: linear-gradient(180deg, rgba(18,31,58,.92), rgba(15,26,48,.92));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px -2px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(102,227,196,.28), transparent 60%);
+      filter: blur(1px);
+      pointer-events:none;
+    }
+    .kpi{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px}
+    .kpi .box{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:12px 12px 10px;
+    }
+    .kpi b{display:block; font-size:1.05rem}
+    .kpi span{color:var(--muted); font-size:.88rem}
+    .list{
+      margin:14px 0 0; padding:0; list-style:none;
+      display:grid; gap:10px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--muted);
+    }
+    .check{
+      width:22px; height:22px; border-radius:8px;
+      background: rgba(102,227,196,.14);
+      border:1px solid rgba(102,227,196,.30);
+      display:grid; place-items:center;
+      color:var(--accent);
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+    section{padding:26px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:18px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .section-title h2{margin:0; font-size:1.6rem; letter-spacing:-.01em}
+    .section-title p{margin:0; color:var(--muted); max-width:72ch}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(18,31,58,.68);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.22);
+    }
+    .card h3{margin:0 0 6px; font-size:1.05rem}
+    .card p{margin:0; color:var(--muted)}
+    .service{grid-column: span 4}
+    .icon{
+      width:42px; height:42px; border-radius:16px;
+      background: rgba(122,167,255,.14);
+      border:1px solid rgba(122,167,255,.26);
+      display:grid; place-items:center;
+      margin-bottom:10px;
+      color:var(--accent2);
+      font-weight:900;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:.85rem; font-weight:800;
+      color: #08131f;
+      background: linear-gradient(135deg, rgba(255,210,122,.95), rgba(102,227,196,.85));
+      padding:7px 10px;
+      border-radius:999px;
+      border:0;
+    }
+    .two-col .left{grid-column: span 7}
+    .two-col .right{grid-column: span 5}
+    .quote{
+      font-size:1.05rem;
+      color:var(--text);
+      margin:0 0 10px;
+    }
+    .small{font-size:.92rem; color:var(--muted)}
+    .areas{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:12px
+    }
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius: 999px;
+      font-weight:700;
+      font-size:.92rem;
+    }
+    .form{
+      display:grid; gap:10px; margin-top:10px
+    }
+    label{display:grid; gap:6px; font-weight:750; font-size:.92rem; color:var(--muted)}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+      font: inherit;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(102,227,196,.55);
+      box-shadow: 0 0 0 4px rgba(102,227,196,.12);
+    }
+    .form-row{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+    }
+    .foot{
+      padding:26px 0 34px;
+      border-top:1px solid var(--line);
+      margin-top:18px;
+      color:var(--muted);
+    }
+    .foot-grid{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start
+    }
+    .fine{font-size:.88rem; color:rgba(184,195,230,.85)}
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background: rgba(18,31,58,.94);
+      border:1px solid rgba(255,255,255,.18);
+      padding:12px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      display:none;
+      max-width:min(560px, calc(100% - 24px));
+      z-index:99;
+    }
+    .toast b{color:var(--accent)}
+    .mobile{display:none}
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr; }
+      .service{grid-column: span 6}
+      .two-col .left, .two-col .right{grid-column: span 12}
+    }
+    @media (max-width: 640px){
+      .links{display:none}
+      .mobile{display:inline-flex}
+      .service{grid-column: span 12}
+      .form-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true">TS</div>
+        <div>
+          <b>Top Shelf Handyman</b>
+          <span>Tysons • Northern Virginia</span>
+        </div>
+      </a>
+
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#areas">Service area</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Get a Quote</a>
+      </div>
+
+      <a class="btn mobile" href="#contact" aria-label="Jump to contact form">Get a Quote</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill"><span class="dot" aria-hidden="true"></span>Licensed & insured-ready copy • Clear estimates • Clean work</div>
+        <h1>Home repairs & installs done right—<br/>with top-shelf finish.</h1>
+        <p>
+          Top Shelf Handyman serves homeowners and small businesses across <b>Tysons</b> and <b>Northern Virginia</b>.
+          From quick fixes to punch lists, we show up on time, protect your space, and leave it better than we found it.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Request a Quote</a>
+          <a class="btn" href="tel:+17035550123" aria-label="Call Top Shelf Handyman">(703) 555-0123</a>
+          <a class="btn" href="mailto:quotes@topshelfhandyman.com">quotes@topshelfhandyman.com</a>
+        </div>
+
+        <ul class="list" aria-label="Highlights">
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Fast scheduling</b> for Tysons-area jobs and nearby neighborhoods.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Respectful, tidy work</b>—drop cloths, clean-up, and careful finishes.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><b>Transparent pricing</b> with clear scope, photos, and options.</span></li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="Quick info card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="badge" title="Same-week availability">
+              ⚡ Same-week slots
+            </div>
+            <h2 style="margin:10px 0 0; font-size:1.25rem;">Popular in Tysons</h2>
+            <p style="margin:6px 0 0; color:var(--muted);">Common requests we handle every week.</p>
+          </div>
+        </div>
+
+        <div class="kpi" role="list" aria-label="Key points">
+          <div class="box" role="listitem">
+            <b>1–3 hrs</b><span>Most small jobs</span>
+          </div>
+          <div class="box" role="listitem">
+            <b>48–72 hrs</b><span>Typical turnaround</span>
+          </div>
+          <div class="box" role="listitem">
+            <b>Upfront</b><span>Scope & estimate</span>
+          </div>
+          <div class="box" role="listitem">
+            <b>Clean</b><span>Protect & tidy</span>
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+
+        <div>
+          <h3 style="margin:0 0 8px;">Quick service list</h3>
+          <div class="areas" aria-label="Common services">
+            <span class="chip">TV mounting</span>
+            <span class="chip">Drywall patch</span>
+            <span class="chip">Caulking & grout</span>
+            <span class="chip">Door adjustments</span>
+            <span class="chip">Shelving</span>
+            <span class="chip">Light fixtures</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <a class="btn primary" href="#services" style="width:100%;">See All Services</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="services">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Handyman services</h2>
+            <p>Choose a category below—most jobs can be bundled into one visit to save time and cost.</p>
+          </div>
+        </div>
+
+        <div class="grid" role="list">
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🧰</div>
+            <h3>Repairs & Maintenance</h3>
+            <p>Door hardware, loose railings, squeaks, minor carpentry, weatherstripping, and general fixes.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🧱</div>
+            <h3>Drywall & Paint Touch-Ups</h3>
+            <p>Patches, nail pops, small holes, texture blending, trim caulk, and paint matching (where possible).</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🪚</div>
+            <h3>Carpentry & Trim</h3>
+            <p>Baseboards, crown/trim repairs, shelving, closet upgrades, and sturdy wall anchoring.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">💡</div>
+            <h3>Electrical (Minor)</h3>
+            <p>Light fixtures, fans (replacement), switches, dimmers, smart devices, and basic troubleshooting.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🚰</div>
+            <h3>Plumbing (Minor)</h3>
+            <p>Faucet swaps, toilet hardware, leaks at fixtures, showerheads, and caulking around wet areas.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">📺</div>
+            <h3>Mounting & Installations</h3>
+            <p>TVs, shelves, mirrors, curtain rods, art, baby gates—level, centered, and properly anchored.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🧼</div>
+            <h3>Bathroom Refresh</h3>
+            <p>Grout/caulk renewal, hardware swaps, towel bars, vanities (minor), and improved sealing.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <h3>Office & Retail Fixes</h3>
+            <p>Small business maintenance, wall mounting, furniture assembly, and punch lists for leased spaces.</p>
+          </article>
+
+          <article class="card service" role="listitem">
+            <div class="icon" aria-hidden="true">📋</div>
+            <h3>Punch Lists & Move-In/Out</h3>
+            <p>Knock out a list efficiently: patch, paint touch-up, hardware, alignment, and installs in one visit.</p>
+          </article>
+        </div>
+
+        <p class="small" style="margin:14px 0 0;">
+          Note: This is sample website copy—adjust licensing language, warranties, and scope limitations to match your business.
+        </p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>How it works</h2>
+            <p>A simple process for homeowners around Tysons and nearby Northern Virginia communities.</p>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card left">
+            <h3>1) Tell us what you need</h3>
+            <p>Send a quick description and photos (if available). We’ll respond with questions or options.</p>
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+            <h3>2) Get a clear estimate</h3>
+            <p>We’ll confirm scope, materials, and scheduling. For small jobs, we can often quote quickly.</p>
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+            <h3>3) We show up, protect, and finish</h3>
+            <p>Drop cloths, careful work, and a tidy clean-up. We’ll walk you through the results before we go.</p>
+          </div>
+
+          <div class="card right">
+            <h3>Typical service window</h3>
+            <p class="small">Mon–Sat • 8:00am–6:00pm (example—edit as needed)</p>
+            <div class="areas" style="margin-top:10px">
+              <span class="chip">Morning arrival</span>
+              <span class="chip">Text updates</span>
+              <span class="chip">Before/after photos</span>
+              <span class="chip">Itemized options</span>
+            </div>
+
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+
+            <p class="quote">“On time, professional, and the finish looked like it came with the house.”</p>
+            <p class="small">— Sample review (replace with real testimonials when you have them)</p>
+
+            <div style="margin-top:14px;">
+              <a class="btn primary" href="#contact" style="width:100%;">Book a Visit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Service area</h2>
+            <p>Based in the <b>Tysons</b> area and serving nearby Northern Virginia.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p style="margin:0; color:var(--muted);">
+            We commonly serve:
+          </p>
+          <div class="areas" aria-label="Service area list">
+            <span class="chip">Tysons</span>
+            <span class="chip">Vienna</span>
+            <span class="chip">McLean</span>
+            <span class="chip">Falls Church</span>
+            <span class="chip">Reston</span>
+            <span class="chip">Herndon</span>
+            <span class="chip">Fairfax</span>
+            <span class="chip">Arlington</span>
+            <span class="chip">Alexandria</span>
+            <span class="chip">Great Falls</span>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+
+          <p class="small" style="margin:0;">
+            Not sure if you’re in range? Send your ZIP code and we’ll confirm quickly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>About Top Shelf Handyman</h2>
+            <p>We focus on craftsmanship, communication, and clean finishes—especially for the high-standards homes around Tysons.</p>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card left">
+            <h3>What “Top Shelf” means</h3>
+            <p>
+              It’s not just getting the job done—it’s doing it the way you’d want it done in your own home:
+              square, level, properly anchored, sealed, and cleaned up after.
+            </p>
+
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+
+            <h3>Great fits for us</h3>
+            <div class="areas" aria-label="Best fit jobs">
+              <span class="chip">Punch lists</span>
+              <span class="chip">Install days</span>
+              <span class="chip">Home refresh</span>
+              <span class="chip">Rental turnover</span>
+              <span class="chip">Small business maintenance</span>
+            </div>
+          </div>
+
+          <div class="card right">
+            <h3>Business details (edit these)</h3>
+            <p class="small" style="margin:0 0 10px;">
+              Add real details once you’re ready—license/insurance numbers, years in business, specialties, etc.
+            </p>
+            <ul class="list" style="margin-top:10px">
+              <li><span class="check" aria-hidden="true">✓</span><span>Estimates with photos + scope summary</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Materials coordination (client-provided or sourced)</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Respect for HOA/building rules where applicable</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Request a quote</h2>
+            <p>Send details below. This demo form shows a confirmation message (no backend). Hook it to email or a CRM when ready.</p>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card left">
+            <form class="form" id="quoteForm">
+              <div class="form-row">
+                <label>
+                  Full name
+                  <input name="name" autocomplete="name" required placeholder="Jane Doe" />
+                </label>
+                <label>
+                  Phone
+                  <input name="phone" autocomplete="tel" required placeholder="(703) 555-0123" />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Email
+                  <input type="email" name="email" autocomplete="email" required placeholder="jane@email.com" />
+                </label>
+                <label>
+                  City / Area
+                  <input name="area" autocomplete="address-level2" placeholder="Tysons, Vienna, McLean…" />
+                </label>
+              </div>
+
+              <label>
+                Service type
+                <select name="service">
+                  <option>Repairs & Maintenance</option>
+                  <option>Drywall & Paint Touch-Ups</option>
+                  <option>Carpentry & Trim</option>
+                  <option>Electrical (Minor)</option>
+                  <option>Plumbing (Minor)</option>
+                  <option>Mounting & Installations</option>
+                  <option>Punch Lists / Move-In/Out</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label>
+                Describe the job (include dimensions, material, and urgency)
+                <textarea name="details" required placeholder="Example: Patch 2 small drywall holes (1–2&quot;), touch-up paint if possible, and mount a 55&quot; TV on studs. Prefer this week."></textarea>
+              </label>
+
+              <div class="cta-row" style="margin-top:6px;">
+                <button class="btn primary" type="submit">Send Request</button>
+                <a class="btn" href="tel:+17035550123">Call instead</a>
+              </div>
+
+              <p class="small" style="margin:8px 0 0;">
+                By submitting, you agree to be contacted about your request. (Replace with your real policy.)
+              </p>
+            </form>
+          </div>
+
+          <div class="card right">
+            <h3>Contact</h3>
+            <p style="margin:0; color:var(--muted);">
+              Tysons, Northern Virginia<br/>
+              Mon–Sat • 8:00am–6:00pm
+            </p>
+
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+
+            <p style="margin:0 0 10px;">
+              <b>Phone:</b> <a href="tel:+17035550123">(703) 555-0123</a><br/>
+              <b>Email:</b> <a href="mailto:quotes@topshelfhandyman.com">quotes@topshelfhandyman.com</a>
+            </p>
+
+            <div class="areas" aria-label="Selling points">
+              <span class="chip">On-time arrival</span>
+              <span class="chip">Protective setup</span>
+              <span class="chip">Tidy clean-up</span>
+              <span class="chip">Quality finish</span>
+            </div>
+
+            <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+
+            <h3 style="margin:0 0 8px;">Want online booking?</h3>
+            <p class="small" style="margin:0 0 12px;">
+              Add a booking link (Calendly/Jobber/Housecall Pro) or embed a scheduler here.
+            </p>
+            <a class="btn" href="#" onclick="alert('Replace this with your booking link.'); return false;" style="width:100%;">Add Booking Link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="logo" aria-hidden="true" style="width:34px;height:34px;border-radius:12px;">TS</div>
+            <div>
+              <b>Top Shelf Handyman</b><br/>
+              <span class="fine">Tysons • Northern Virginia</span>
+            </div>
+          </div>
+          <p class="fine" style="margin:10px 0 0; max-width:70ch;">
+            © <span id="year"></span> Top Shelf Handyman. All rights reserved.
+            <br/>Replace placeholder phone/email, add your license/insurance details, and connect the form to your inbox.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#services">Services</a>
+          <a class="btn" href="#areas">Service Area</a>
+          <a class="btn primary" href="#contact">Get a Quote</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    // Demo-only behavior: show a toast instead of submitting to a backend.
+    const form = document.getElementById('quoteForm');
+    const toast = document.getElementById('toast');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    function showToast(html){
+      toast.innerHTML = html;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4200);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get('name') || '').toString().trim() || 'there';
+      const service = (data.get('service') || '').toString();
+      showToast(`✅ Thanks, <b>${escapeHtml(name)}</b>! We received your request for <b>${escapeHtml(service)}</b>. (Demo form — connect this to email/CRM.)`);
+      form.reset();
+    });
+
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
